@@ -15,9 +15,7 @@ The migration is a **grounding**, not a replacement: the paper provides the form
 | `02_block_A_foundational.md` | Action Block A — new core docs and glossary entries |
 | `03_block_B_falsification.md` | Action Block B — falsification schema corrections |
 | `04_block_C_literature.md` | Action Block C — related fields and literature |
-| `05_block_D_cases.md` | Action Block D — case updates (CAS
-[Well_defined_system_states.pdf](https://github.com/user-attachments/files/27199678/Well_defined_system_states.pdf)
-E-0001, CASE-0003) |
+| `05_block_D_cases.md` | Action Block D — case updates (CASE-0001, CASE-0003) |
 | `06_block_E_pipeline.md` | Action Block E — pipeline module additions |
 | `07_block_F_G_hygiene.md` | Action Blocks F + G — open questions, journal, DOC_INDEX |
 | `08_priority_matrix.md` | Full priority matrix (P1–P4) |
@@ -54,6 +52,7 @@ The paper establishes a formal mathematical foundation that largely *underwrites
 
 ## Paper Reference
 
+[Well_defined_system_states.pdf](https://github.com/user-attachments/files/27199678/Well_defined_system_states.pdf)
 > Felder, R. (2026). *When Does a System Have a Well-Defined State? Cover Stability as a Necessary Condition for Observable Information.* April 29, 2026. (v1: original submission; v2: same date, adds Corollary 1, Remark 4, secondary ridge in §6.2, multi-observable outlook in §8.)
 
 Key sections for ARW:
