@@ -1,59 +1,97 @@
 Allgemeine Regime Wissenschaft (ARW) / General Regime Science
 
-This wiki documents the full migration from the paper *When Does a System Have a Well-Defined State?* (Felder 2026) into the ARW canon. It covers inconsistency analysis, action items, priority decisions, and what the paper explicitly confirms.
+# ARW — Allgemeine Regime-Wissenschaft
 
-The migration is a **grounding**, not a replacement: the paper provides the formal foundational layer that ARW's regime-partition machinery presupposes but never explicitly stated.
+Welcome to the ARW knowledge base. This wiki is the authoritative reference for the ARW framework and the `arw-repo` repository.
+
+**ARW (Allgemeine Regime-Wissenschaft)** is a formal, domain-neutral meta-framework for the analysis of stable behavioral patterns in dynamical systems. It provides a unified vocabulary for identifying regime boundaries, classifying the conditions under which they arise, and comparing regime structures across different systems.
+
+**ART (Allgemeine Regime-Theorie)** is the domain-specific instantiation of ARW for a concrete system. ARW is the theory; ART is the application.
 
 ---
 
-## How to Read This Wiki
+## Core Idea
 
-| File | Contents |
+A *regime* is a region of parameter space within which a system behaves in a structurally indistinguishable way at a given resolution. Regime analysis asks: given a set of boundary conditions, which parameter configurations belong to the same behavioral regime, and where do transitions between regimes occur?
+
+ARW answers this question through a formal *scope tuple* S = (B, Π, Δ, ε) that specifies the domain, the observables, the admissible perturbations, and the resolution. The framework then provides:
+
+- A formal criterion for when observables provide valid information at a given resolution ([Cover Stability](Cover-Stability))
+- A protocol for empirically identifying regime structures ([Regime Partition](Regime-Partition))
+- A taxonomy for classifying why a scope or observable fails ([Falsification Schema](Falsification-Schema))
+- A system for comparing regime structures across different cases ([Transfer Analysis](Transfer-Analysis))
+
+---
+
+## Navigation
+
+### Framework
+| Page | What it covers |
 |---|---|
-| `00_index.md` | This page — overview, navigation, executive summary |
-| `01_inconsistency_catalogue.md` | All 13 INC items with severity ratings |
-| `02_block_A_foundational.md` | Action Block A — new core docs and glossary entries |
-| `03_block_B_falsification.md` | Action Block B — falsification schema corrections |
-| `04_block_C_literature.md` | Action Block C — related fields and literature |
-| `05_block_D_cases.md` | Action Block D — case updates (CASE-0001, CASE-0003) |
-| `06_block_E_pipeline.md` | Action Block E — pipeline module additions |
-| `07_block_F_G_hygiene.md` | Action Blocks F + G — open questions, journal, DOC_INDEX |
-| `08_priority_matrix.md` | Full priority matrix (P1–P4) |
-| `09_confirmed_canon.md` | What the paper confirms and does NOT change |
+| [Scope Tuple](Scope-Tuple) | S = (B, Π, Δ, ε) — the central formal object |
+| [Observable Theory](Observable-Theory) | R(π), Z(π), pre-scopal substrate A0–A6 |
+| [Cover Stability](Cover-Stability) | σ_Δ, C_ε, admissible resolution regime, Corollary 1 |
+| [Observable Information](Observable-Information) | When a scope is valid at all |
+| [Regime Partition](Regime-Partition) | ε-sweep, plateau, working ε selection |
+| [Falsification Schema](Falsification-Schema) | F0–F4, F-gradient, Z_shared — complete taxonomy |
+
+### Advanced Topics
+| Page | What it covers |
+|---|---|
+| [BC Taxonomy](BC-Taxonomy) | Six boundary condition classes and their signatures |
+| [Transfer Analysis](Transfer-Analysis) | Φ, TBS_norm, RCD, PCI, SDI |
+| [Emergence Analysis](Emergence-Analysis) | Emergence windows, local vs. relational collapse |
+| [Cover Height](Cover-Height) | Multi-scale observable-space analysis |
+| [Multi-Observable Scopes](Multi-Observable-Scopes) | ε-vectors and the admissible region in ℝᵏ |
+
+### Repository Guide
+| Page | What it covers |
+|---|---|
+| [Case Anatomy](Case-Anatomy) | ScopeSpec, BCManifest, CaseRecord, artifact structure |
+| [Pipeline Reference](Pipeline-Reference) | All pipeline modules, inputs, outputs, sequencing |
+| [Active Cases](Active-Cases) | Current case status and key findings |
+
+### Reference
+| Page | What it covers |
+|---|---|
+| [Glossary](Glossary) | All terms A–Z with definitions and links |
 
 ---
 
-## Executive Summary
+## Quick Concepts
 
-The paper establishes a formal mathematical foundation that largely *underwrites* the existing ARW canon. The key contributions and their ARW consequences:
+**Scope tuple** — S = (B, Π, Δ, ε): defines the domain (B), the observables (Π), the perturbations (Δ), and the resolution (ε) for a regime analysis.
 
-**Formal concepts introduced by the paper:**
+**Observable cover C_ε** — the partition of parameter space into connected components of the ε-adjacency graph G_ε(O). Each component is a regime candidate.
 
-- **Observable cover C_ε** — partition via path-connected components of the ε-adjacency graph G_ε(O). Resolves the sorites/transitivity problem implicit in ARW's direct ε-indistinguishability.
-- **Perturbation spread σ_Δ(x)** — formally named, pointwise worst-case observable shift under Δ. Corresponds to ARW's unnamed "ε-Δ consistency condition".
-- **Admissible resolution regime** — `sup_x σ_Δ(x) < ε < ε*(O,X)`. Formalizes ARW's I_ε interval; upper bound is topology-dependent.
-- **ε*(O,X)** — smallest ε at which C_ε collapses to a single component. Topology-dependent; corrects ARW's span-based F1 criterion.
-- **Observable information (Def 6)** — exists iff cover is non-trivial AND Δ-stable. Answers ARW open questions Q3 (partially) and Q4.
-- **Corollary 1** (v2) — Lipschitz bound: if O is L-Lipschitz and ‖δ‖ ≤ r, then σ_Δ(x) ≤ L·r. Formally justifies the pipeline's gradient proxy.
-- **Descriptive crossover** (v2) — cover-stability failure within R(π) due to high |∇O|, without substrate failure. New ARW falsification category: F-gradient.
+**Perturbation spread σ_Δ(x)** — sup_{δ∈Δ} |O(x+δ) − O(x)|: the worst-case observable shift at x under all admissible perturbations. The central diagnostic for cover stability.
 
-**Consequence count:**
+**Admissible resolution regime** — sup_x σ_Δ(x) < ε < ε*(O,X): the interval of ε values for which the cover is both non-trivial and Δ-stable. Corresponds to the empirical ε-plateau.
 
-| Severity | INC items | Action items |
-|---|---|---|
-| Critical | 2 | 3 (A-1, A-2, A-6) |
-| High | 7 | 7 (A-3, A-4, A-7, B-1, B-2, C-1, E-2) |
-| Medium | 3 | 6 (D-1, D-2, D-3, E-1, F-4, F-5) |
-| Low | 1 | 4 (F-1, F-2, F-3, G-1) |
+**F-gradient** — a failure mode in which the observable is structurally valid but too sensitive to perturbations at a specific location for the chosen ε. Distinct from F0 (substrate failure).
 
-**P1 items (do first):** A-1, A-2, A-4, A-6 (part of A-1), A-7, B-1, B-2
+---
+
+## Repository Structure
+
+```
+arw-repo/
+├── docs/          — framework documentation (ARW level)
+├── cases/         — case artifacts (ART level)
+├── pipeline/      — analysis pipeline
+├── schemas/       — YAML/JSON schemas
+├── experiments/   — executable workflows
+└── figures/       — figure files
+```
+
+All contributions must be written in English regardless of conversation language.
 
 ---
 
 ## Paper Reference
 
 [Well_defined_system_states.pdf](https://github.com/user-attachments/files/27199678/Well_defined_system_states.pdf)
-> Felder, R. (2026). *When Does a System Have a Well-Defined State? Cover Stability as a Necessary Condition for Observable Information.* April 29, 2026. (v1: original submission; v2: same date, adds Corollary 1, Remark 4, secondary ridge in §6.2, multi-observable outlook in §8.)
+> Felder, R. (2026). *When Does a System Have a Well-Defined State? Cover Stability as a Necessary Condition for Observable Information.* April 29, 2026. 
 
 Key sections for ARW:
 - §3–4: σ_Δ, admissible resolution regime, Corollary 1 (v2), Remark 4 (v2)
