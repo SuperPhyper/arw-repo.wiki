@@ -3,7 +3,8 @@
 Alphabetical reference for all ARW and ART terminology. Each entry gives a concise definition, the formal symbol where applicable, and a link to the full concept page.
 
 Entries marked **[Felder 2026]** denote concepts that received their canonical formal treatment in Felder 2026 and are now part of the ARW standard.
-
+[Well_defined_system_states.pdf](https://github.com/user-attachments/files/27199678/Well_defined_system_states.pdf)
+> Felder, R. (2026). *When Does a System Have a Well-Defined State? Cover Stability as a Necessary Condition for Observable Information.* April 29, 2026.
 ---
 
 ## A
