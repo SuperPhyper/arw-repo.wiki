@@ -1,11 +1,4 @@
----
-title: "Felder 2026 → ARW Migration Wiki"
-date: 2026-04-29
-paper: "Rico Felder, When Does a System Have a Well-Defined State? Cover Stability as a Necessary Condition for Observable Information, April 2026 (v1 + v2)"
-status: active
----
-
-# Felder 2026 → ARW Canon Migration
+Allgemeine Regime Wissenschaft (ARW) / General Regime Science
 
 This wiki documents the full migration from the paper *When Does a System Have a Well-Defined State?* (Felder 2026) into the ARW canon. It covers inconsistency analysis, action items, priority decisions, and what the paper explicitly confirms.
 
