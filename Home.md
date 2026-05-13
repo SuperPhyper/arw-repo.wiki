@@ -1,5 +1,3 @@
-Allgemeine Regime Wissenschaft (ARW) / General Regime Science
-
 # ARW — Allgemeine Regime-Wissenschaft
 
 Welcome to the ARW knowledge base. This wiki is the authoritative reference for the ARW framework and the `arw-repo` repository.
@@ -56,9 +54,15 @@ ARW answers this question through a formal *scope tuple* S = (B, Π, Δ, ε) tha
 |---|---|
 | [Glossary](Glossary) | All terms A–Z with definitions and links |
 
+### Papers & Interactive Visualizations
+| Resource | Description |
+|---|---|
+| [Epistemic Geometry of Descriptions *(interactive)*](https://github.com/user-attachments/files/27706399/EpistemicGeometry_Interactive.html) | Cover stability as a criterion for observable validity — interactive HTML with live Kuramoto and pendulum figures (Felder 2026) |
+
 ---
 
 ## Quick Concepts
+
 
 **Scope tuple** — S = (B, Π, Δ, ε): defines the domain (B), the observables (Π), the perturbations (Δ), and the resolution (ε) for a regime analysis.
 
@@ -85,17 +89,3 @@ arw-repo/
 ```
 
 All contributions must be written in English regardless of conversation language.
-
----
-
-## Paper Reference
-
-[Well_defined_system_states.pdf](https://github.com/user-attachments/files/27199678/Well_defined_system_states.pdf)
-> Felder, R. (2026). *When Does a System Have a Well-Defined State? Cover Stability as a Necessary Condition for Observable Information.* April 29, 2026. 
-
-Key sections for ARW:
-- §3–4: σ_Δ, admissible resolution regime, Corollary 1 (v2), Remark 4 (v2)
-- §5–6: Kuramoto and conservative pendulum case studies
-- §6.2 (v2): Secondary ridge / descriptive crossover
-- §8: Multi-observable generalization outlook
-- Appendix A: Kuramoto analytic reference lines (Gaussian vs. Lorentzian)
